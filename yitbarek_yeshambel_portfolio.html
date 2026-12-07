@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yitbarek Yeshambel — Digital & Creative Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Anton (bold display), Plus Jakarta Sans (clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Anton', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        ember: {
+                            400: '#FB923C',
+                            500: '#F97316',
+                            600: '#EA580C',
+                            700: '#C2410C',
+                            900: '#7C2D12',
+                            950: '#431407',
+                        },
+                        obsidian: '#090706',
+                        carddark: '#120E0B',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Dark ember aesthetic inspired by the reference snapshot */
+        body {
+            background-color: #090706;
+            color: #F5F5F5;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Subtle horizontal scanline texture on hero */
+        .hero-scanlines {
+            background-image:
+                radial-gradient(circle at 50% 35%, rgba(249, 115, 22, 0.22), transparent 62%),
+                repeating-linear-gradient(
+                    to bottom,
+                    rgba(255, 255, 255, 0.025) 0px,
+                    rgba(255, 255, 255, 0.025) 1px,
+                    transparent 1px,
+                    transparent 4px
+                );
+        }
+
+        /* Giant bold orange title */
+        .mega-orange-title {
+            font-family: 'Anton', sans-serif;
+            line-height: 0.86;
+            letter-spacing: -0.015em;
+            background: linear-gradient(180deg, #FB923C 0%, #EA580C 60%, #9A3412 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Interactive card glow, lift & zoom */
+        .ember-card {
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(24px) scale(0.98);
+            transition:
+                opacity 0.55s ease,
+                transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.28s ease,
+                box-shadow 0.28s ease;
+        }
+        /* Subtle animated light sweep & spotlight on hover */
+        .ember-card::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            background: radial-gradient(
+                320px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(251, 146, 60, 0.22),
+                rgba(234, 88, 12, 0.08) 45%,
+                transparent 75%
+            );
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .ember-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        .ember-card.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .ember-card.is-visible:hover {
+            transform: translateY(-5px) scale(1.035);
+            border-color: rgba(251, 146, 60, 0.85);
+            box-shadow:
+                0 18px 40px -10px rgba(234, 88, 12, 0.48),
+                0 0 24px rgba(251, 146, 60, 0.2);
+        }
+        .ember-card.is-visible:hover::before {
+            opacity: 1;
+        }
+        @keyframes pulseLight {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.22);
+            }
+            50% {
+                box-shadow: 0 0 22px 2px rgba(249, 115, 22, 0.28);
+            }
+        }
+        .light-badge-glow {
+            animation: pulseLight 3.2s ease-in-out infinite;
+        }
+
+        /* Ensure smooth touch targets & responsive scaling across phones, tablets, and desktops */
+        a, button, input, select, textarea {
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-ember-600 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="w-full border-b border-ember-500/15 bg-obsidian/90 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-2 text-xs">
+            <a href="#" class="font-display text-base sm:text-lg tracking-wider uppercase text-white flex items-center gap-2 shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-ember-500"></span>
+                <span>YITBAREK <span class="text-ember-500">YESHAMBEL</span></span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-neutral-300 uppercase tracking-wider text-[11px] font-medium">
+                <a href="#about" class="hover:text-ember-400 transition" data-i18n="navAbout">About Me</a>
+                <a href="#services" class="hover:text-ember-400 transition" data-i18n="navServices">Services</a>
+                <a href="#workflow" class="hover:text-ember-400 transition" data-i18n="navProcess">Process</a>
+                <a href="#booking" class="hover:text-ember-400 transition" data-i18n="navBooking">Book</a>
+                <a href="#contact" class="hover:text-ember-400 transition" data-i18n="navTelegram">Telegram</a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <button id="langToggle" onclick="toggleLanguage()" class="px-2.5 sm:px-3 py-1.5 rounded border border-ember-500/40 hover:border-ember-400 text-[11px] font-semibold tracking-wider text-ember-300 hover:text-white transition" aria-label="Switch language between English and Amharic">
+                    EN / አማ
+                </button>
+                <a href="https://t.me/agata121_3" target="_blank" rel="noopener noreferrer" class="px-3 sm:px-3.5 py-1.5 rounded bg-ember-600 hover:bg-ember-500 text-white text-[11px] font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition">
+                    <i class="fab fa-telegram-plane"></i>
+                    <span data-i18n="btnTelegram">Telegram</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative hero-scanlines border-b border-ember-500/15 pt-8 pb-14 sm:pt-12 sm:pb-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 relative">
+
+            <!-- Right Side Vertical Social Links -->
+            <div class="hidden lg:flex flex-col items-end gap-1.5 text-[10px] tracking-widest text-neutral-400 absolute right-6 top-2">
+                <a href="https://t.me/agata121_3" target="_blank" rel="noopener noreferrer" class="hover:text-ember-400 transition">/ @agata121_3</a>
+                <a href="https://www.tiktok.com/@yitbarekyeshambel" target="_blank" rel="noopener noreferrer" class="hover:text-ember-400 transition">/ TikTok</a>
+                <a href="https://www.facebook.com/yitbarekyeshambel" target="_blank" rel="noopener noreferrer" class="hover:text-ember-400 transition">/ Facebook</a>
+                <a href="https://www.youtube.com/@yitbarekyeshambel" target="_blank" rel="noopener noreferrer" class="hover:text-ember-400 transition">/ YouTube</a>
+            </div>
+
+            <!-- Top Subtitle -->
+            <p class="text-center text-sm sm:text-base text-neutral-200 tracking-wide mb-3" data-i18n="heroSubtitle">
+                building <strong class="font-bold text-white">better</strong> digital experience
+            </p>
+
+            <!-- Giant Bold Orange Display Title -->
+            <div class="text-center overflow-hidden">
+                <h1 class="mega-orange-title text-[19vw] sm:text-[138px] lg:text-[176px] uppercase" data-i18n="heroTitle">
+                    CREATIVE HUB
+                </h1>
+            </div>
+
+            <!-- Role Line & PC Workstation Showcase -->
+            <div class="mt-5 max-w-4xl mx-auto flex flex-col items-center text-center">
+                <p class="text-xs sm:text-sm uppercase tracking-[0.16em] text-ember-400 font-semibold mb-5" data-i18n="heroRoles">
+                    BUSINESS WEB DEVELOPER • SOCIAL MEDIA MANAGER • VIDEO &amp; PHOTO EDITOR • TECH WORK
+                </p>
+
+                <!-- Clean PC Workstation Image -->
+                <div class="w-full max-w-2xl rounded-2xl overflow-hidden border border-ember-500/30 bg-carddark shadow-[0_20px_60px_-15px_rgba(234,88,12,0.35)]">
+                    <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1200&q=80"
+                         onerror="this.onerror=null;this.src='https://placehold.co/1000x520/140D08/F97316?text=PC+WORKSTATION+%26+CREATIVE+SETUP';"
+                         alt="PC Workstation and Editing Setup"
+                         class="w-full h-56 sm:h-72 object-cover">
+                </div>
+
+                <p class="mt-5 text-xs sm:text-sm text-neutral-300 max-w-xl leading-relaxed" data-i18n="heroDesc">
+                    Yitbarek Yeshambel — No hype, no technical hassle. Modern websites, social media growth, video &amp; photo editing, and practical PC/tech solutions delivered directly via Telegram.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4-ICON HIGHLIGHT STRIP -->
+    <section class="w-full border-b border-white/10 bg-obsidian py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-full border border-ember-500/45 bg-ember-950/35 flex items-center justify-center text-ember-400 shrink-0">
+                    <i class="fas fa-code text-sm"></i>
+                </div>
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-white" data-i18n="strip1Top">WEB</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-ember-400" data-i18n="strip1Bot">DEVELOPMENT</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-full border border-ember-500/45 bg-ember-950/35 flex items-center justify-center text-ember-400 shrink-0">
+                    <i class="fas fa-hashtag text-sm"></i>
+                </div>
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-white" data-i18n="strip2Top">SOCIAL MEDIA</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-ember-400" data-i18n="strip2Bot">MANAGEMENT</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-full border border-ember-500/45 bg-ember-950/35 flex items-center justify-center text-ember-400 shrink-0">
+                    <i class="fas fa-film text-sm"></i>
+                </div>
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-white" data-i18n="strip3Top">VIDEO &amp; PHOTO</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-ember-400" data-i18n="strip3Bot">EDITING</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-full border border-ember-500/45 bg-ember-950/35 flex items-center justify-center text-ember-400 shrink-0">
+                    <i class="fas fa-desktop text-sm"></i>
+                </div>
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-white" data-i18n="strip4Top">TECH &amp; PC</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-ember-400" data-i18n="strip4Bot">SOLUTIONS</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="w-full border-b border-ember-500/15 bg-gradient-to-b from-obsidian to-ember-950/15 py-14">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Left Column: Story & Bio -->
+                <div class="lg:col-span-7 space-y-4">
+                    <span class="light-badge-glow inline-block px-3.5 py-1 rounded-full border border-ember-500/40 bg-ember-950/40 text-[10px] font-bold uppercase tracking-widest text-ember-400" data-i18n="aboutBadge">
+                        ABOUT ME
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-wide text-white leading-[0.95]" data-i18n="aboutHeading">
+                        WHO IS <span class="text-ember-500">YITBAREK YESHAMBEL?</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed" data-i18n="aboutPara1">
+                        I am Yitbarek Yeshambel — a Frontend Web Developer, Social Media Manager, Video &amp; Photo Editor, and Tech Solutions specialist based in Gondar, Ethiopia. I help businesses, organizations, and creators build a strong digital presence with modern, fast, and responsive websites.
+                    </p>
+                    <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed" data-i18n="aboutPara2">
+                        From crafting custom websites for organizations and managing engaging social media pages to clean video editing and everyday PC/tech troubleshooting, I focus on practical results, clear communication, and reliable delivery directly via Telegram.
+                    </p>
+                </div>
+
+                <!-- Right Column: 4 Key Highlights Grid -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                    <div class="ember-card rounded-2xl border border-ember-500/25 bg-carddark p-5">
+                        <div class="w-9 h-9 rounded-lg bg-ember-950/60 border border-ember-500/35 flex items-center justify-center text-ember-400 mb-3">
+                            <i class="fas fa-award text-sm"></i>
+                        </div>
+                        <p class="font-display text-2xl text-white tracking-wide" data-i18n="stat1Num">3+ YEARS</p>
+                        <p class="text-[11px] text-neutral-400 uppercase tracking-wider mt-0.5" data-i18n="stat1Lbl">Digital Experience</p>
+                    </div>
+
+                    <div class="ember-card rounded-2xl border border-ember-500/25 bg-carddark p-5">
+                        <div class="w-9 h-9 rounded-lg bg-ember-950/60 border border-ember-500/35 flex items-center justify-center text-ember-400 mb-3">
+                            <i class="fas fa-building text-sm"></i>
+                        </div>
+                        <p class="font-display text-2xl text-white tracking-wide" data-i18n="stat2Num">WEB &amp; ORG</p>
+                        <p class="text-[11px] text-neutral-400 uppercase tracking-wider mt-0.5" data-i18n="stat2Lbl">Business Sites</p>
+                    </div>
+
+                    <div class="ember-card rounded-2xl border border-ember-500/25 bg-carddark p-5">
+                        <div class="w-9 h-9 rounded-lg bg-ember-950/60 border border-ember-500/35 flex items-center justify-center text-ember-400 mb-3">
+                            <i class="fas fa-map-marker-alt text-sm"></i>
+                        </div>
+                        <p class="font-display text-2xl text-white tracking-wide" data-i18n="stat3Num">ETHIOPIA</p>
+                        <p class="text-[11px] text-neutral-400 uppercase tracking-wider mt-0.5" data-i18n="stat3Lbl">Gondar &amp; Remote</p>
+                    </div>
+
+                    <div class="ember-card rounded-2xl border border-ember-500/25 bg-carddark p-5">
+                        <div class="w-9 h-9 rounded-lg bg-ember-950/60 border border-ember-500/35 flex items-center justify-center text-ember-400 mb-3">
+                            <i class="fab fa-telegram-plane text-sm"></i>
+                        </div>
+                        <p class="font-display text-2xl text-white tracking-wide" data-i18n="stat4Num">DIRECT</p>
+                        <p class="text-[11px] text-neutral-400 uppercase tracking-wider mt-0.5" data-i18n="stat4Lbl">Fast Telegram Delivery</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4-CARD SERVICES GRID -->
+    <section id="services" class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-14">
+        <div class="text-center mb-10">
+            <span class="light-badge-glow inline-block px-3.5 py-1 rounded-full border border-ember-500/40 bg-ember-950/40 text-[10px] font-bold uppercase tracking-widest text-ember-400 mb-3" data-i18n="businessFocusBadge">
+                WEBSITES FOR BUSINESSES &amp; ORGANIZATIONS
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl uppercase tracking-wide text-white" data-i18n="servicesHeading">
+                WHAT YOU'LL FIND WITH <span class="text-ember-500">YITBAREK</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-neutral-400 mt-2" data-i18n="servicesSub">
+                Primary focus: modern websites for companies, shops, schools &amp; organizations — plus media, editing &amp; tech support via Telegram.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Card 1 -->
+            <div onclick="openContactModal('Business & Organization Website')" class="ember-card cursor-pointer rounded-2xl border border-ember-500/45 bg-carddark p-6 min-h-[220px] flex flex-col justify-between">
+                <span class="pill-tag self-start px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-ember-400 bg-ember-950/50 border border-ember-500/30" data-i18n="card1Badge">
+                    MAIN • BUSINESS SITES
+                </span>
+                <div>
+                    <h3 class="text-base font-bold text-white mb-1.5" data-i18n="card1Title">Websites for Organizations</h3>
+                    <p class="text-xs text-neutral-400 leading-relaxed" data-i18n="card1Desc">
+                        Custom, fast, mobile-ready websites for businesses, companies, institutions, and brands.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div onclick="openContactModal('Social Media Management')" class="ember-card cursor-pointer rounded-2xl border border-ember-500/20 bg-carddark p-6 min-h-[220px] flex flex-col justify-between">
+                <span class="pill-tag self-start px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-ember-400" data-i18n="card2Badge">
+                    SOCIAL MEDIA
+                </span>
+                <div>
+                    <h3 class="text-base font-bold text-white mb-1.5" data-i18n="card2Title">Page Growth &amp; Posts</h3>
+                    <p class="text-xs text-neutral-400 leading-relaxed" data-i18n="card2Desc">
+                        Consistent content planning, captions, and audience engagement across platforms.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div onclick="openContactModal('Video & Photo Editing')" class="ember-card cursor-pointer rounded-2xl border border-ember-500/20 bg-carddark p-6 min-h-[220px] flex flex-col justify-between">
+                <span class="pill-tag self-start px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-ember-400" data-i18n="card3Badge">
+                    VIDEO &amp; PHOTO
+                </span>
+                <div>
+                    <h3 class="text-base font-bold text-white mb-1.5" data-i18n="card3Title">Visual &amp; Video Cuts</h3>
+                    <p class="text-xs text-neutral-400 leading-relaxed" data-i18n="card3Desc">
+                        Sharp short-form videos, color/photo touch-ups, and clean promotional graphics.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div onclick="openContactModal('Tech & PC Solutions')" class="ember-card cursor-pointer rounded-2xl border border-ember-500/20 bg-carddark p-6 min-h-[220px] flex flex-col justify-between">
+                <span class="pill-tag self-start px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-ember-400" data-i18n="card4Badge">
+                    TECH WORK
+                </span>
+                <div>
+                    <h3 class="text-base font-bold text-white mb-1.5" data-i18n="card4Title">PC &amp; Digital Help</h3>
+                    <p class="text-xs text-neutral-400 leading-relaxed" data-i18n="card4Desc">
+                        Practical troubleshooting, software/tool setup, and everyday tech support.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORK PROCESS & SKILLS SHOWCASE -->
+    <section id="workflow" class="w-full border-t border-ember-500/15 bg-gradient-to-b from-ember-950/20 to-obsidian py-14">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+            <!-- Left PC / Tech Image -->
+            <div class="lg:col-span-5">
+                <div class="ember-card rounded-2xl overflow-hidden border border-ember-500/25 bg-carddark">
+                    <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=900&q=80"
+                         onerror="this.onerror=null;this.src='https://placehold.co/700x520/140D08/F97316?text=WORKFLOW+%26+TECH';"
+                         alt="Digital Production on Desktop"
+                         class="w-full h-64 sm:h-72 object-cover">
+                </div>
+            </div>
+
+            <!-- Right Bold Orange Display Typography + Steps -->
+            <div class="lg:col-span-7 space-y-5">
+                <h2 class="font-display text-4xl sm:text-6xl uppercase leading-[0.92] text-white" data-i18n="workHeading">
+                    <span class="text-ember-500">CREATIVITY</span> THAT<br>
+                    MOVES PROJECTS<br>
+                    FORWARD
+                </h2>
+                <p class="text-xs sm:text-sm text-neutral-300 max-w-lg" data-i18n="workSteps">
+                    01 Discover goals &amp; tech needs &bull; 02 Design &amp; edit on PC &bull; 03 Deliver fast via Telegram.
+                </p>
+
+                <div class="flex flex-wrap gap-2 pt-1">
+                    <span class="px-3 py-1 rounded bg-white/5 border border-white/10 text-[11px] text-neutral-200" data-i18n="skill1">HTML / CSS / JS</span>
+                    <span class="px-3 py-1 rounded bg-white/5 border border-white/10 text-[11px] text-neutral-200" data-i18n="skill2">Social Media Strategy</span>
+                    <span class="px-3 py-1 rounded bg-white/5 border border-white/10 text-[11px] text-neutral-200" data-i18n="skill3">Video &amp; Photo Editing</span>
+                    <a href="https://t.me/agata121_3" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-md bg-ember-600 hover:bg-ember-500 text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 transition">
+                        <i class="fab fa-telegram-plane"></i>
+                        <span data-i18n="btnMsgTg">Message on Telegram</span>
+                    </a>
+                    <button type="button" onclick="copyTelegramHandle(this)" class="px-4 py-2.5 rounded-md border border-ember-500/45 bg-carddark hover:border-ember-400 text-ember-300 hover:text-white text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition">
+                        <i class="fas fa-copy"></i>
+                        <span data-i18n="btnCopyTg">Copy @agata121_3</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- DIRECT BOOKING SECTION -->
+    <section id="booking" class="w-full border-t border-ember-500/20 bg-obsidian py-14">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="ember-card rounded-2xl border border-ember-500/35 bg-carddark p-6 sm:p-8 shadow-[0_20px_50px_-20px_rgba(234,88,12,0.3)]">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-white/10">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full border border-ember-500/40 bg-ember-950/40 text-[10px] font-bold uppercase tracking-widest text-ember-400 mb-2" data-i18n="bookBadge">
+                            INSTANT BOOKING
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-4xl uppercase tracking-wide text-white" data-i18n="bookTitle">
+                            BOOK A <span class="text-ember-500">PROJECT</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-neutral-400 mt-1" data-i18n="bookSub">
+                            Copy my Telegram handle or fill in your booking details and hit Send to open Telegram directly.
+                        </p>
+                    </div>
+
+                    <!-- Quick Copy Box -->
+                    <div class="flex flex-wrap items-center gap-2 bg-obsidian/90 border border-ember-500/30 rounded-xl px-3.5 py-2.5 shrink-0">
+                        <i class="fab fa-telegram-plane text-ember-400 text-base"></i>
+                        <span class="text-xs sm:text-sm font-semibold text-white">@agata121_3</span>
+                        <button type="button" onclick="copyTelegramHandle(this)" class="ml-1 px-3 py-1.5 rounded-lg bg-ember-950/70 hover:bg-ember-600 border border-ember-500/40 text-ember-300 hover:text-white text-[11px] font-semibold inline-flex items-center gap-1.5 transition">
+                            <i class="fas fa-copy"></i>
+                            <span data-i18n="btnCopyBooking">Copy</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Thank You Confirmation Banner -->
+                <div id="thankYouBanner" class="hidden mt-6 rounded-xl border border-ember-500/50 bg-ember-950/40 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-full bg-ember-600/25 border border-ember-400/50 flex items-center justify-center text-ember-400 shrink-0 mt-0.5">
+                            <i class="fas fa-check text-sm"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-white" data-i18n="thankYouTitle">Thank you! Your message is ready on Telegram.</h3>
+                            <p id="thankYouDetail" class="text-xs text-neutral-300 mt-0.5" data-i18n="thankYouDesc">
+                                Telegram has been opened with your details for @agata121_3. We will reply as soon as possible.
+                            </p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="hideThankYouBanner()" class="px-3 py-1.5 rounded-lg border border-white/15 hover:border-ember-400 text-[11px] font-semibold text-neutral-300 hover:text-white shrink-0 transition" data-i18n="btnDismissThanks">
+                        Send Another
+                    </button>
+                </div>
+
+                <form id="bookingForm" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="bookName" class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1.5" data-i18n="bookLblName">Your Name</label>
+                        <input id="bookName" type="text" required placeholder="Your name" class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-ember-500">
+                    </div>
+
+                    <div>
+                        <label for="bookPhone" class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1.5" data-i18n="bookLblPhone">Phone / Telegram (Optional)</label>
+                        <input id="bookPhone" type="text" placeholder="e.g. 09... or @username" class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-ember-500">
+                    </div>
+
+                    <div>
+                        <label for="bookService" class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1.5" data-i18n="bookLblService">Service Needed</label>
+                        <select id="bookService" class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-ember-500">
+                            <option value="Business & Organization Website">Business &amp; Organization Website</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Social Media Management">Social Media Management</option>
+                            <option value="Video & Photo Editing">Video &amp; Photo Editing</option>
+                            <option value="Tech & PC Solutions">Tech &amp; PC Solutions</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="bookDate" class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1.5" data-i18n="bookLblDate">Preferred Start Date</label>
+                        <input id="bookDate" type="date" class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-ember-500">
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label for="bookDetails" class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1.5" data-i18n="bookLblDetails">Project Details</label>
+                        <textarea id="bookDetails" rows="3" required placeholder="Tell me about your website, social media page, editing, or tech request..." class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-ember-500"></textarea>
+                    </div>
+
+                    <div class="sm:col-span-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+                        <p id="bookingCopyStatus" class="text-xs text-ember-400 min-h-[18px]"></p>
+                        <button type="submit" class="px-6 py-3 rounded-lg bg-gradient-to-r from-ember-600 to-ember-500 hover:from-ember-500 hover:to-ember-400 text-white text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 shadow-lg shadow-ember-600/25 transition">
+                            <i class="fab fa-telegram-plane text-sm"></i>
+                            <span data-i18n="btnSendBooking">Send to Telegram</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER / TELEGRAM CONTACT -->
+    <footer id="contact" class="w-full border-t border-ember-500/20 bg-gradient-to-b from-obsidian to-[#050403] pt-12 pb-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10 items-start">
+                <!-- Brand & Bio -->
+                <div class="md:col-span-5 space-y-3">
+                    <a href="#" class="font-display text-2xl tracking-wider uppercase text-white inline-flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-ember-500"></span>
+                        <span>YITBAREK <span class="text-ember-500">YESHAMBEL</span></span>
+                    </a>
+                    <p class="text-xs text-neutral-400 leading-relaxed max-w-sm" data-i18n="footerBio">
+                        Frontend Web Developer, Social Media Manager, Video &amp; Photo Editor, and Tech Solutions creator working with clients on Telegram.
+                    </p>
+                    <p class="text-[11px] text-ember-400 font-medium" data-i18n="footerLoc">
+                        <i class="fas fa-map-marker-alt mr-1.5"></i>Gondar, Ethiopia &bull; Available Worldwide
+                    </p>
+                    <div class="space-y-1 pt-1 text-xs text-neutral-300">
+                        <p>
+                            <a href="mailto:yitbarekyeshambel6@gmail.com" class="hover:text-ember-400 transition inline-flex items-center gap-2">
+                                <i class="fas fa-envelope text-ember-500 w-3.5"></i>
+                                <span>yitbarekyeshambel6@gmail.com</span>
+                            </a>
+                        </p>
+                        <p>
+                            <a href="tel:+251942851168" class="hover:text-ember-400 transition inline-flex items-center gap-2">
+                                <i class="fas fa-phone text-ember-500 w-3.5"></i>
+                                <span>0942851168</span>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Quick Services -->
+                <div class="md:col-span-3 space-y-2.5">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-white" data-i18n="footerServicesTitle">Services</h4>
+                    <ul class="space-y-2 text-xs text-neutral-400">
+                        <li><button onclick="openContactModal('Web Development')" class="hover:text-ember-400 transition" data-i18n="fSrv1">Web Development</button></li>
+                        <li><button onclick="openContactModal('Social Media Management')" class="hover:text-ember-400 transition" data-i18n="fSrv2">Social Media Manager</button></li>
+                        <li><button onclick="openContactModal('Video & Photo Editing')" class="hover:text-ember-400 transition" data-i18n="fSrv3">Video &amp; Photo Editing</button></li>
+                        <li><button onclick="openContactModal('Tech & PC Solutions')" class="hover:text-ember-400 transition" data-i18n="fSrv4">Tech &amp; PC Work</button></li>
+                    </ul>
+                </div>
+
+                <!-- Direct Telegram & Socials -->
+                <div class="md:col-span-4 space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-white" data-i18n="footerConnectTitle">Connect Directly</h4>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a href="https://t.me/agata121_3" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-md bg-ember-600 hover:bg-ember-500 text-white text-xs font-semibold inline-flex items-center gap-2 transition">
+                            <i class="fab fa-telegram-plane"></i>
+                            <span>@agata121_3</span>
+                        </a>
+                        <button type="button" onclick="copyTelegramHandle(this)" class="px-3.5 py-2 rounded-md border border-ember-500/40 bg-carddark hover:border-ember-400 text-ember-300 hover:text-white text-xs font-semibold inline-flex items-center gap-1.5 transition" title="Copy Telegram link or username">
+                            <i class="fas fa-copy"></i>
+                            <span data-i18n="btnCopyLink">Copy Link</span>
+                        </button>
+                    </div>
+                    <p id="copyFeedback" class="text-[11px] text-ember-400 hidden"></p>
+                    <div class="flex items-center gap-4 pt-1 text-xs text-neutral-400">
+                        <a href="https://www.tiktok.com/@yitbarekyeshambel" target="_blank" rel="noopener noreferrer" class="hover:text-ember-400 transition inline-flex items-center gap-1.5">
+                            <i class="fab fa-tiktok"></i><span>TikTok</span>
+                        </a>
+                        <a href="https://www.facebook.com/yitbarekyeshambel" target="_blank" rel="noopener noreferrer" class="hover:text-ember-400 transition inline-flex items-center gap-1.5">
+                            <i class="fab fa-facebook-f"></i><span>Facebook</span>
+                        </a>
+                        <a href="https://www.youtube.com/@yitbarekyeshambel" target="_blank" rel="noopener noreferrer" class="hover:text-ember-400 transition inline-flex items-center gap-1.5">
+                            <i class="fab fa-youtube"></i><span>YouTube</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-neutral-500">
+                <p data-i18n="copyright">&copy; <span id="yr">2026</span> Yitbarek Yeshambel. All rights reserved.</p>
+                <p data-i18n="footerNote">No backend required &bull; Direct Telegram workflow</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Telegram Message Modal -->
+    <div id="tgModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-carddark border border-ember-500/30 rounded-2xl max-w-md w-full p-6 relative shadow-2xl">
+            <button onclick="closeContactModal()" aria-label="Close modal" class="absolute top-4 right-4 text-neutral-400 hover:text-white text-lg">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3 class="font-display text-2xl uppercase tracking-wide text-white" data-i18n="modalTitle">SEND VIA <span class="text-ember-500">TELEGRAM</span></h3>
+            <p class="text-xs text-neutral-400 mt-1 mb-4" data-i18n="modalSub">Opens Telegram directly with your message ready to send.</p>
+
+            <form id="tgForm" class="space-y-3">
+                <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1" data-i18n="lblName">Your Name</label>
+                    <input id="clientName" type="text" required placeholder="Your name" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-ember-500">
+                </div>
+                <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1" data-i18n="lblService">Service</label>
+                    <select id="clientService" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-ember-500">
+                        <option value="Business & Organization Website">Business &amp; Organization Website</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Social Media Management">Social Media Management</option>
+                        <option value="Video & Photo Editing">Video &amp; Photo Editing</option>
+                        <option value="Tech & PC Solutions">Tech &amp; PC Solutions</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1" data-i18n="lblDetails">Details</label>
+                    <textarea id="clientMsg" rows="3" required placeholder="Describe what you need..." class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-ember-500"></textarea>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-lg bg-ember-600 hover:bg-ember-500 text-white text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition">
+                    <i class="fab fa-telegram-plane"></i>
+                    <span data-i18n="btnContinueTg">Continue to Telegram</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('yr').textContent = new Date().getFullYear();
+
+        const tgModal = document.getElementById('tgModal');
+        const tgForm = document.getElementById('tgForm');
+        const bookingForm = document.getElementById('bookingForm');
+        const TELEGRAM_USERNAME = 'agata121_3';
+        const TELEGRAM_URL = `https://t.me/${TELEGRAM_USERNAME}`;
+        let currentLang = 'en';
+
+        const translations = {
+            en: {
+                navAbout: 'About Me',
+                navServices: 'Services',
+                navProcess: 'Process',
+                navBooking: 'Book',
+                navTelegram: 'Telegram',
+                btnTelegram: 'Telegram',
+                aboutBadge: 'ABOUT ME',
+                aboutHeading: 'WHO IS <span class="text-ember-500">YITBAREK YESHAMBEL?</span>',
+                aboutPara1: 'I am Yitbarek Yeshambel — a Frontend Web Developer, Social Media Manager, Video & Photo Editor, and Tech Solutions specialist based in Gondar, Ethiopia. I help businesses, organizations, and creators build a strong digital presence with modern, fast, and responsive websites.',
+                aboutPara2: 'From crafting custom websites for organizations and managing engaging social media pages to clean video editing and everyday PC/tech troubleshooting, I focus on practical results, clear communication, and reliable delivery directly via Telegram.',
+                stat1Num: '3+ YEARS',
+                stat1Lbl: 'Digital Experience',
+                stat2Num: 'WEB & ORG',
+                stat2Lbl: 'Business Sites',
+                stat3Num: 'ETHIOPIA',
+                stat3Lbl: 'Gondar & Remote',
+                stat4Num: 'DIRECT',
+                stat4Lbl: 'Fast Telegram Delivery',
+                heroSubtitle: 'building <strong class="font-bold text-white">better</strong> digital experience',
+                heroTitle: 'CREATIVE HUB',
+                heroRoles: 'BUSINESS WEB DEVELOPER • SOCIAL MEDIA MANAGER • VIDEO & PHOTO EDITOR • TECH WORK',
+                heroDesc: 'Yitbarek Yeshambel — No hype, no technical hassle. Modern websites, social media growth, video & photo editing, and practical PC/tech solutions delivered directly via Telegram.',
+                strip1Top: 'WEB',
+                strip1Bot: 'DEVELOPMENT',
+                strip2Top: 'SOCIAL MEDIA',
+                strip2Bot: 'MANAGEMENT',
+                strip3Top: 'VIDEO & PHOTO',
+                strip3Bot: 'EDITING',
+                strip4Top: 'TECH & PC',
+                strip4Bot: 'SOLUTIONS',
+                businessFocusBadge: 'WEBSITES FOR BUSINESSES & ORGANIZATIONS',
+                servicesHeading: 'WHAT YOU\'LL FIND WITH <span class="text-ember-500">YITBAREK</span>',
+                servicesSub: 'Primary focus: modern websites for companies, shops, schools & organizations — plus media, editing & tech support via Telegram.',
+                card1Badge: 'MAIN • BUSINESS SITES',
+                card1Title: 'Websites for Organizations',
+                card1Desc: 'Custom, fast, mobile-ready websites for businesses, companies, institutions, and brands.',
+                card2Badge: 'SOCIAL MEDIA',
+                card2Title: 'Page Growth & Posts',
+                card2Desc: 'Consistent content planning, captions, and audience engagement across platforms.',
+                card3Badge: 'VIDEO & PHOTO',
+                card3Title: 'Visual & Video Cuts',
+                card3Desc: 'Sharp short-form videos, color/photo touch-ups, and clean promotional graphics.',
+                card4Badge: 'TECH WORK',
+                card4Title: 'PC & Digital Help',
+                card4Desc: 'Practical troubleshooting, software/tool setup, and everyday tech support.',
+                workHeading: '<span class="text-ember-500">CREATIVITY</span> THAT<br>MOVES PROJECTS<br>FORWARD',
+                workSteps: '01 Discover goals & tech needs • 02 Design & edit on PC • 03 Deliver fast via Telegram.',
+                skill1: 'HTML / CSS / JS',
+                skill2: 'Social Media Strategy',
+                skill3: 'Video & Photo Editing',
+                skill4: 'Tech Troubleshooting',
+                btnMsgTg: 'Message on Telegram',
+                btnCopyTg: 'Copy @agata121_3',
+                btnCopyLink: 'Copy Link',
+                btnCopyBooking: 'Copy',
+                bookBadge: 'INSTANT BOOKING',
+                bookTitle: 'BOOK A <span class="text-ember-500">PROJECT</span>',
+                bookSub: 'Copy my Telegram handle or fill in your booking details and hit Send to open Telegram directly.',
+                bookLblName: 'Your Name',
+                bookLblPhone: 'Phone / Telegram (Optional)',
+                bookLblService: 'Service Needed',
+                bookLblDate: 'Preferred Start Date',
+                bookLblDetails: 'Project Details',
+                bookNamePlaceholder: 'Your name',
+                bookPhonePlaceholder: 'e.g. 09... or @username',
+                bookDetailsPlaceholder: 'Tell me about your website, social media page, editing, or tech request...',
+                btnSendBooking: 'Send to Telegram',
+                thankYouTitle: 'Thank you! Your message is ready on Telegram.',
+                thankYouDesc: 'Telegram has been opened with your details for @agata121_3. We will reply as soon as possible.',
+                btnDismissThanks: 'Send Another',
+                copiedMsg: 'Copied @agata121_3 & https://t.me/agata121_3!',
+                footerBio: 'Frontend Web Developer, Social Media Manager, Video & Photo Editor, and Tech Solutions creator working with clients on Telegram.',
+                footerLoc: '<i class="fas fa-map-marker-alt mr-1.5"></i>Gondar, Ethiopia • Available Worldwide',
+                footerServicesTitle: 'Services',
+                fSrv1: 'Web Development',
+                fSrv2: 'Social Media Manager',
+                fSrv3: 'Video & Photo Editing',
+                fSrv4: 'Tech & PC Work',
+                footerConnectTitle: 'Connect Directly',
+                footerNote: 'No backend required • Direct Telegram workflow',
+                modalTitle: 'SEND VIA <span class="text-ember-500">TELEGRAM</span>',
+                modalSub: 'Opens Telegram directly with your message ready to send.',
+                lblName: 'Your Name',
+                lblService: 'Service',
+                lblDetails: 'Details',
+                btnContinueTg: 'Continue to Telegram',
+                namePlaceholder: 'Your name',
+                msgPlaceholder: 'Describe what you need...'
+            },
+            am: {
+                navAbout: 'ስለ እኔ',
+                navServices: 'አገልግሎቶች',
+                navProcess: 'አሰራር',
+                navBooking: 'ቦታ ያዙ',
+                navTelegram: 'ቴሌግራም',
+                btnTelegram: 'ቴሌግራም',
+                aboutBadge: 'ስለ እኔ',
+                aboutHeading: '<span class="text-ember-500">ይትባረክ ይሻምበል</span> ማን ነው?',
+                aboutPara1: 'እኔ ይትባረክ ይሻምበል ነኝ — በጎንደር፣ ኢትዮጵያ የምገኝ ዌብ ዲቨሎፐር፣ ሶሻል ሚዲያ ማናጀር፣ የቪዲዮ እና ፎቶ ኤዲተር እንዲሁም የቴክ መፍትሄ አቅራቢ ነኝ። ድርጅቶች፣ ኩባንያዎች እና የይዘት ፈጣሪዎች ዘመናዊና ፈጣን ዌብሳይቶችን በመገንባት ጠንካራ ዲጂታል ተደራሽነት እንዲኖራቸው እረዳለሁ።',
+                aboutPara2: 'ለተለያዩ ድርጅቶች ዌብሳይት ከመስራትና የሶሻል ሚዲያ ገጾችን ከማሳደግ ጀምሮ እስከ ቪዲዮ ኤዲቲንግ እና የኮምፒውተር/ቴክ እገዛ ድረስ በቀጥታ በቴሌግራም ፈጣንና አስተማማኝ አገልግሎት እሰጣለሁ።',
+                stat1Num: '3+ ዓመታት',
+                stat1Lbl: 'የዲጂታል ልምድ',
+                stat2Num: 'ዌብ እና ድርጅት',
+                stat2Lbl: 'የንግድ ሳይቶች',
+                stat3Num: 'ኢትዮጵያ',
+                stat3Lbl: 'ጎንደር እና በርቀት',
+                stat4Num: 'ቀጥታ',
+                stat4Lbl: 'ፈጣን የቴሌግራም አገልግሎት',
+                heroSubtitle: '<strong class="font-bold text-white">የተሻለ</strong> ዲጂታል ተሞክሮ እንገንባ',
+                heroTitle: 'የፈጠራ ማዕከል',
+                heroRoles: 'የድርጅቶች ዌብ ዲቨሎፐር • ሶሻል ሚዲያ ማናጀር • ቪዲዮ እና ፎቶ ኤዲተር • የቴክ ስራዎች',
+                heroDesc: 'ይትባረክ ይሻምበል — ለድርጅቶችና ለተቋማት የሚሆኑ ዘመናዊ ዌብሳይቶች፣ የሶሻል ሚዲያ እድገት፣ የቪዲዮ እና ፎቶ ኤዲቲንግ እንዲሁም የኮምፒውተር/ቴክኖሎጂ እገዛ በቀጥታ በቴሌግራም።',
+                strip1Top: 'ዌብሳይት',
+                strip1Bot: 'ልማት',
+                strip2Top: 'ሶሻል ሚዲያ',
+                strip2Bot: 'አስተዳደር',
+                strip3Top: 'ቪዲዮ እና ፎቶ',
+                strip3Bot: 'ኤዲቲንግ',
+                strip4Top: 'ቴክ እና ፒሲ',
+                strip4Bot: 'መፍትሄዎች',
+                businessFocusBadge: 'ለድርጅቶች እና ለተቋማት ዌብሳይቶች',
+                servicesHeading: 'ከ<span class="text-ember-500">ይትባረክ</span> ጋር ምን ያገኛሉ',
+                servicesSub: 'ዋና ትኩረት፡ ለድርጅቶች፣ ለሱቆች፣ ለትምህርት ቤቶች እና ለተቋማት የሚሆኑ ዌብሳይቶች — ከሶሻል ሚዲያ፣ ኤዲቲንግ እና የቴክ እገዛ ጋር።',
+                card1Badge: 'ዋና • የድርጅት ሳይት',
+                card1Title: 'ለድርጅቶች ዌብሳይቶች',
+                card1Desc: 'በስልክም በኮምፒውተርም ንጹህና ፈጣን የሆኑ ዌብሳይቶች ለድርጅቶች፣ ለኩባንያዎች እና ለተቋማት።',
+                card2Badge: 'ሶሻል ሚዲያ',
+                card2Title: 'የገጽ እድገት እና ፖስት',
+                card2Desc: 'የይዘት እቅድ፣ ጽሑፍ እና የተከታዮች ተሳትፎ ማሳደግ በተለያዩ መድረኮች።',
+                card3Badge: 'ቪዲዮ እና ፎቶ',
+                card3Title: 'ቪዲዮ እና ምስል ማቀናበር',
+                card3Desc: 'ቪዲዮ ኤዲቲንግ፣ የፎቶ ማስተካከያ እና የማስታወቂያ ዲዛይኖች።',
+                card4Badge: 'ቴክ ስራ',
+                card4Title: 'ፒሲ እና ዲጂታል እገዛ',
+                card4Desc: 'የኮምፒውተር ችግር መፍታት፣ ሶፍትዌር መጫን እና የዕለት ተዕለት የቴክ እገዛ።',
+                workHeading: '<span class="text-ember-500">ፈጠራ</span> ፕሮጀክቶችን<br>ወደ ፊት<br>ያራምዳል',
+                workSteps: '01 ፍላጎትን መረዳት • 02 በፒሲ ማቀናበር እና ማስተካከል • 03 በቴሌግራም በፍጥነት ማድረስ።',
+                skill1: 'HTML / CSS / JS',
+                skill2: 'የሶሻል ሚዲያ ስትራቴጂ',
+                skill3: 'ቪዲዮ እና ፎቶ ኤዲቲንግ',
+                skill4: 'የቴክ ችግር መፍታት',
+                btnMsgTg: 'በቴሌግራም መልእክት ይላኩ',
+                btnCopyTg: 'Copy @agata121_3',
+                btnCopyLink: 'ሊንክ Copy ያድርጉ',
+                btnCopyBooking: 'Copy',
+                bookBadge: 'ፈጣን ቦታ መያዝ',
+                bookTitle: 'ስራ <span class="text-ember-500">ያስይዙ</span>',
+                bookSub: 'የቴሌግራም አድራሻውን Copy ያድርጉ ወይም የቀጠሮ መረጃዎን ሞልተው Send ሲሉ በቀጥታ ወደ ቴሌግራም ይላካል።',
+                bookLblName: 'ስምዎ',
+                bookLblPhone: 'ስልክ / ቴሌግራም (አማራጭ)',
+                bookLblService: 'የሚፈልጉት አገልግሎት',
+                bookLblDate: 'መጀመር የሚፈልጉት ቀን',
+                bookLblDetails: 'የስራው ዝርዝር',
+                bookNamePlaceholder: 'ስምዎን ያስገቡ',
+                bookPhonePlaceholder: 'ለምሳሌ 09... ወይም @username',
+                bookDetailsPlaceholder: 'ስለ ዌብሳይት፣ ሶሻል ሚዲያ፣ ኤዲቲንግ ወይም የቴክ ስራ ፍላጎትዎ ይጻፉ...',
+                btnSendBooking: 'ወደ ቴሌግራም ይላኩ',
+                thankYouTitle: 'እናመሰግናለን! መልእክትዎ ለቴሌግራም ዝግጁ ሆኗል።',
+                thankYouDesc: 'መረጃዎን ይዞ ወደ @agata121_3 የቴሌግራም ቻት ተከፍቷል። በፍጥነት ምላሽ እንሰጣለን።',
+                btnDismissThanks: 'ሌላ ይላኩ',
+                copiedMsg: '@agata121_3 እና https://t.me/agata121_3 ተቀድቷል!',
+                footerBio: 'ዌብ ዲቨሎፐር፣ ሶሻል ሚዲያ ማናጀር፣ የቪዲዮ እና ፎቶ ኤዲተር እንዲሁም የቴክ መፍትሄ አቅራቢ — በቀጥታ በቴሌግራም እሰራለሁ።',
+                footerLoc: '<i class="fas fa-map-marker-alt mr-1.5"></i>ጎንደር፣ ኢትዮጵያ • በዓለም አቀፍ ደረጃ እሰራለሁ',
+                footerServicesTitle: 'አገልግሎቶች',
+                fSrv1: 'ዌብሳይት ልማት',
+                fSrv2: 'ሶሻል ሚዲያ ማናጀር',
+                fSrv3: 'ቪዲዮ እና ፎቶ ኤዲቲንግ',
+                fSrv4: 'ቴክ እና ፒሲ ስራ',
+                footerConnectTitle: 'በቀጥታ ያግኙኝ',
+                footerNote: 'Backend አያስፈልገውም • ቀጥታ የቴሌግራም አሰራር',
+                modalTitle: 'በ<span class="text-ember-500">ቴሌግራም</span> ይላኩ',
+                modalSub: 'መልእክትዎን ዝግጁ አድርጎ በቀጥታ ቴሌግራምን ይከፍታል።',
+                lblName: 'ስምዎ',
+                lblService: 'አገልግሎት',
+                lblDetails: 'ዝርዝር መልእክት',
+                btnContinueTg: 'ወደ ቴሌግራም ይቀጥሉ',
+                namePlaceholder: 'ስምዎን ያስገቡ',
+                msgPlaceholder: 'የሚፈልጉትን ስራ ይግለጹ...'
+            }
+        };
+
+        function showThankYouBanner(senderName = '') {
+            const banner = document.getElementById('thankYouBanner');
+            const detailEl = document.getElementById('thankYouDetail');
+            const baseDesc = translations[currentLang].thankYouDesc;
+            if (detailEl) {
+                detailEl.textContent = senderName
+                    ? `${senderName}, ${baseDesc.charAt(0).toLowerCase()}${baseDesc.slice(1)}`
+                    : baseDesc;
+            }
+            if (banner) {
+                banner.classList.remove('hidden');
+                banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function hideThankYouBanner() {
+            const banner = document.getElementById('thankYouBanner');
+            if (banner) {
+                banner.classList.add('hidden');
+            }
+        }
+
+        function copyTelegramHandle() {
+            const textToCopy = `${TELEGRAM_URL} (@${TELEGRAM_USERNAME})`;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.position = 'absolute';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                // Fallback ignored
+            }
+            document.body.removeChild(tempInput);
+
+            const feedback = document.getElementById('copyFeedback');
+            if (feedback) {
+                feedback.textContent = translations[currentLang].copiedMsg;
+                feedback.classList.remove('hidden');
+                setTimeout(() => {
+                    feedback.classList.add('hidden');
+                }, 3000);
+            }
+
+            const bookingStatus = document.getElementById('bookingCopyStatus');
+            if (bookingStatus) {
+                bookingStatus.textContent = translations[currentLang].copiedMsg;
+                setTimeout(() => {
+                    bookingStatus.textContent = '';
+                }, 3000);
+            }
+        }
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang === 'am' ? 'am' : 'en';
+            const dict = translations[lang];
+
+            document.querySelectorAll('[data-i18n]').forEach((el) => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            document.getElementById('clientName').placeholder = dict.namePlaceholder;
+            document.getElementById('clientMsg').placeholder = dict.msgPlaceholder;
+            document.getElementById('bookName').placeholder = dict.bookNamePlaceholder;
+            document.getElementById('bookPhone').placeholder = dict.bookPhonePlaceholder;
+            document.getElementById('bookDetails').placeholder = dict.bookDetailsPlaceholder;
+            document.getElementById('langToggle').textContent = lang === 'en' ? 'አማርኛ' : 'ENGLISH';
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === 'en' ? 'am' : 'en');
+        }
+
+        function openContactModal(serviceName = '') {
+            if (serviceName) {
+                document.getElementById('clientService').value = serviceName;
+            }
+            tgModal.classList.remove('hidden');
+        }
+
+        function closeContactModal() {
+            tgModal.classList.add('hidden');
+        }
+
+        // Staggered scroll reveal for cards/boxes + zoom & light animation on hover
+        const emberCards = document.querySelectorAll('.ember-card');
+        if ('IntersectionObserver' in window) {
+            const cardObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            const card = entry.target;
+                            const delay = Number(card.dataset.staggerDelay || 0);
+                            setTimeout(() => {
+                                card.classList.add('is-visible');
+                            }, delay);
+                            cardObserver.unobserve(card);
+                        }
+                    });
+                },
+                { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+            );
+
+            emberCards.forEach((card, idx) => {
+                card.dataset.staggerDelay = String((idx % 4) * 110);
+                cardObserver.observe(card);
+
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+        } else {
+            emberCards.forEach((card) => card.classList.add('is-visible'));
+        }
+
+        tgForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('clientName').value.trim();
+            const service = document.getElementById('clientService').value;
+            const details = document.getElementById('clientMsg').value.trim();
+            const text = encodeURIComponent(
+                `Hi Yitbarek,\nName: ${name}\nService: ${service}\nDetails: ${details}`
+            );
+            window.open(`${TELEGRAM_URL}?text=${text}`, '_blank', 'noopener,noreferrer');
+            closeContactModal();
+            showThankYouBanner(name);
+            tgForm.reset();
+        });
+
+        bookingForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('bookName').value.trim();
+            const phone = document.getElementById('bookPhone').value.trim();
+            const service = document.getElementById('bookService').value;
+            const date = document.getElementById('bookDate').value;
+            const details = document.getElementById('bookDetails').value.trim();
+
+            const lines = [
+                'New Booking Request:',
+                `Name: ${name}`,
+                phone ? `Contact: ${phone}` : null,
+                `Service: ${service}`,
+                date ? `Preferred Date: ${date}` : null,
+                `Details: ${details}`
+            ].filter(Boolean);
+
+            const text = encodeURIComponent(lines.join('\n'));
+            window.open(`${TELEGRAM_URL}?text=${text}`, '_blank', 'noopener,noreferrer');
+            showThankYouBanner(name);
+            bookingForm.reset();
+        });
+
+        applyLanguage('en');
+    </script>
+</body>
+</html>
